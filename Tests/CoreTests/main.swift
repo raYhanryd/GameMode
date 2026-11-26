@@ -330,6 +330,7 @@ test("successfulSummaryStillReportsLoss") {
     window.record(.success(ms: 30))
     let line = LatencyText.summary(window, mode: .icmp, target: "1.1.1.1")
     check(line.contains("30 ms"), "the newest successful latency")
+    check(line.contains("ICMP echo · 1.1.1.1"), "the row names the host it measured")
     check(line.contains("loss 33%"), "loss is still reported")
     check(!line.contains("no reply"), "no failure reason when the newest probe succeeded")
 }

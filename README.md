@@ -45,7 +45,7 @@ Latency monitoring
 Target: 1.1.1.1…
 Every: 5 s                                ▸ 1 s · 2 s · 5 s · 10 s · 30 s
 ────────────────────────────
-ICMP echo · 24 ms · loss 0%               (only while latency is on)
+ICMP echo · 1.1.1.1 · 24 ms · loss 0%      (only while latency is on)
 Minecraft playing · Fabulously Optimized
 Roblox — not running
 CPU 14% · Memory Normal · Thermal Nominal (macOS reports) · Low Power Mode

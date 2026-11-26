@@ -28,7 +28,10 @@ public enum LatencyText {
     }
 
     public static func summary(_ window: LatencyWindow, mode: ProbeMode, target: String = "") -> String {
-        guard window.attempts > 0 else { return "\(mode.label) · no probes yet" }
+        // The host is named on every row that carries a number: a latency figure without its target
+        // is unreadable in a menu that also mentions games and servers.
+        let channel = target.isEmpty ? mode.label : "\(mode.label) · \(target)"
+        guard window.attempts > 0 else { return "\(channel) · no probes yet" }
         let loss = Int((window.loss * 100).rounded())
         if let failure = window.latestFailure {
             return "\(mode.label) · \(failureReason(failure, target: target)) · loss \(loss)%"
@@ -36,7 +39,7 @@ public enum LatencyText {
         let average = window.average.map { String(Int($0.rounded())) } ?? "—"
         let minimum = window.minimum.map { String(Int($0.rounded())) } ?? "—"
         let maximum = window.maximum.map { String(Int($0.rounded())) } ?? "—"
-        return "\(mode.label) · \(milliseconds(window.latest)) · avg \(average) · min \(minimum) · max \(maximum) · loss \(loss)%"
+        return "\(channel) · \(milliseconds(window.latest)) · avg \(average) · min \(minimum) · max \(maximum) · loss \(loss)%"
     }
 
     /// `armed` is false when latency monitoring is off: then there is no probe to answer, so the

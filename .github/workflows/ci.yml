@@ -44,3 +44,29 @@ jobs:
           name: GameMode-app
           path: GameMode.zip
           if-no-files-found: error
+
+  arm64:
+    # The bundle people download is arm64, so it is built here too. GitHub's arm64 macOS pool is
+    # frequently at capacity and then fails the job with "not acquired by Runner of type hosted"
+    # before a single step runs; continue-on-error keeps that infra miss from turning every push
+    # red, while any real failure inside this job still shows in the run's job list.
+    runs-on: macos-15
+    continue-on-error: true
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Tests (91 checks)
+        run: bash scripts/test.sh
+
+      - name: Release build
+        run: bash scripts/build-app.sh
+
+      - name: Assert the shipped bundle is arm64
+        run: |
+          set -euo pipefail
+          lipo -archs dist/GameMode.app/Contents/MacOS/GameMode | tee /dev/stderr | grep -qw arm64
+          /usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' dist/GameMode.app/Contents/Info.plist
