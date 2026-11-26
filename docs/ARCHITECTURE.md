@@ -233,7 +233,9 @@ else `kill(pid, SIGTERM)`); **one** check five seconds later, and if it is still
 not implemented at all. Reopen-after-quit is cut (spec called it optional; it costs state and gains
 little).
 
-Enabling Gaming Mode (or launching with it persisted on) goes `off → scanning → armed`: one
+Enabling Gaming Mode goes `off → scanning → armed`: one
+check. Gaming Mode is never restored at launch — the saved toggle is cleared, so a launch always
+begins `off`.
 `GamingMode.transition` state machine and one process-classification scan on the sampling queue,
 applied on the main thread. The scan exists to know which pids are games (a quit can never target
 one) and to arm; what the rows show comes from the menu's own two-pose report, because a previous

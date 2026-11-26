@@ -22,6 +22,12 @@ public struct Settings {
         nonmutating set { store.set(newValue, forKey: Self.gamingModeKey) }
     }
 
+    /// Gaming Mode is never restored: monitoring only ever starts because the user armed it in this
+    /// session, so a launch can never begin with a timer already running.
+    public func clearGamingModeAtLaunch() {
+        store.set(false, forKey: Self.gamingModeKey)
+    }
+
     /// Off by default: a round trip to one host says nothing about a game server's location, so
     /// nothing is probed until the user turns this on.
     public var networkEnabled: Bool {

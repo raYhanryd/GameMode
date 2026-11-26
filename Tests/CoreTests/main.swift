@@ -286,6 +286,16 @@ test("defaultsForNetworkTargetAndInterval") {
     check(settings.interval == 5, "default cadence")
 }
 
+test("gamingModeNeverStartsOn") {
+    let store = freshStore()
+    let settings = Settings(store: store)
+    settings.gamingMode = true
+    check(settings.gamingMode, "the toggle holds while the session runs")
+
+    Settings(store: store).clearGamingModeAtLaunch()
+    check(!Settings(store: store).gamingMode, "a later launch starts off, not with the last toggle")
+}
+
 test("unsupportedCadenceFallsBackToDefault") {
     let store = freshStore()
     store.set(7, forKey: Settings.intervalKey)

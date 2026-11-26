@@ -20,7 +20,7 @@ jobs:
       - name: Toolchain
         run: swift --version
 
-      - name: Tests (91 checks)
+      - name: Tests (92 checks)
         run: bash scripts/test.sh
 
       - name: Release build and ad-hoc bundle
@@ -59,7 +59,7 @@ jobs:
       - name: Toolchain
         run: swift --version
 
-      - name: Tests (91 checks)
+      - name: Tests (92 checks)
         run: bash scripts/test.sh
 
       - name: Release build

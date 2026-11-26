@@ -75,8 +75,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         applyPlan(resetStats: true)
 
-        // Persisted Gaming Mode still scans once on launch, so the rows are evidence, not a guess.
-        if settings.gamingMode { handleMode(.enable) }
+        // Gaming Mode always starts off: the toggle is cleared here rather than restored, so a
+        // launch never begins with a scan or a probe timer the user did not ask for this session.
+        settings.clearGamingModeAtLaunch()
 
         // Diagnostic only, behind --dump-menu: one synchronous probe, then the menu-open path, so
         // the dumped rows show a real result or a real failure reason.

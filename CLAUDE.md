@@ -7,7 +7,7 @@ and `docs/PERFORMANCE_BUDGET.md` before changing anything that samples, paints o
 ## Commands
 
 ```bash
-bash scripts/test.sh     # assert harness in Tests/CoreTests (91 checks); exit 0 = all pass
+bash scripts/test.sh     # assert harness in Tests/CoreTests (92 checks); exit 0 = all pass
 bash scripts/build-app.sh # release build → dist/GameMode.app (arm64, ad-hoc, LSUIElement)
 open dist/GameMode.app    # LaunchServices launch
 ```

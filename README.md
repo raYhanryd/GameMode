@@ -16,7 +16,8 @@ It is one AppKit status item, no dependencies, no Xcode project, no login item, 
 ## What it does
 
 - **Gaming Mode** — a manual toggle. Turning it on runs one process scan and arms monitoring.
-  Off means no timer, no scan, no socket: idle cost is **0.00 % CPU**.
+  Off means no timer, no scan, no socket: idle cost is **0.00 % CPU**. It is never restored: every
+  launch starts off, so nothing can arm itself.
 - **Three evidence levels, never blended** — the row says exactly what is known:
 
   | Evidence | Row |
@@ -82,7 +83,7 @@ if you want it at login; GameMode never installs one.
 **Build from source.** Command Line Tools are enough; Xcode is not needed.
 
 ```bash
-bash scripts/test.sh        # 91 checks, exit 0 = all pass
+bash scripts/test.sh        # 92 checks, exit 0 = all pass
 bash scripts/build-app.sh   # → dist/GameMode.app (arm64, ad-hoc)
 open dist/GameMode.app
 ```
@@ -138,7 +139,7 @@ returning to 12 MB. `malloc_zone_pressure_relief` was tried and did not release 
 ```
 Sources/GameModeCore/   pure logic, no AppKit, fully testable
 Sources/GameModeApp/    AppKit wiring: status item, menu, probes
-Tests/CoreTests/        assert harness (91 checks), run by scripts/test.sh
+Tests/CoreTests/        assert harness (92 checks), run by scripts/test.sh
 scripts/                test.sh, build-app.sh
 docs/                   architecture, measurements, budget, plan, research
 spikes/                 development-only probes (not shipped)
