@@ -10,6 +10,12 @@ Artifact measured: `dist/GameMode.app` — `arm64`, `Identifier=local.gamemode`,
 strict verification passes on a stripped copy in `/tmp` (see defect 1: in place, the file provider
 re-adds xattrs that strict verification rejects, while non-strict passes).
 
+The `spikes/` harnesses named below are kept as source only — their built binaries are not
+committed. Rebuild one with `swiftc -O spikes/<name>.swift -o spikes/bin/<name>` (Swift) or
+`cc -O2 spikes/<name>.c -o spikes/bin/<name>` (C). Accessibility-based read-back through
+`spikes/status_click` needs a TCC grant that is lost on every recompile; use
+`--dump-menu` with `GAMEMODE_DUMP_SETTLE_MS` instead.
+
 ## Protocol
 
 ```bash
