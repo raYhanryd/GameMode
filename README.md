@@ -1,5 +1,7 @@
 # GameMode
 
+[![CI](https://github.com/raYhanryd/GameMode/actions/workflows/ci.yml/badge.svg)](https://github.com/raYhanryd/GameMode/actions/workflows/ci.yml)
+
 A tiny macOS menu bar app that watches your Mac **while you play** Minecraft (launched by Prism
 Launcher) and Roblox: CPU, memory pressure, thermal state, optional ICMP latency, and the heaviest
 background apps worth quitting — with a confirmed, graceful quit for everything **except** your game.
