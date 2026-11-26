@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    # Swift 6 toolchain needed (Package.swift: swift-tools-version 6.0); macos-14 ships 5.10.
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Tests (91 checks)
+        run: bash scripts/test.sh
+
+      - name: Release build and ad-hoc bundle
+        run: bash scripts/build-app.sh
+
+      - name: Bundle contents
+        run: |
+          set -euo pipefail
+          test -x dist/GameMode.app/Contents/MacOS/GameMode
+          test -f dist/GameMode.app/Contents/Resources/AppIcon.icns
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' dist/GameMode.app/Contents/Info.plist
+          printf 'quarantine-free zip: '
+          ditto -c -k --keepParent dist/GameMode.app GameMode.zip && ls -lh GameMode.zip | awk '{print $5}'
+
+      - name: Smoke test the shipped probe path
+        run: dist/GameMode.app/Contents/MacOS/GameMode --probe-once
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GameMode-app
+          path: GameMode.zip
+          if-no-files-found: error
