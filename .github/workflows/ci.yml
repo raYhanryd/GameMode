@@ -8,8 +8,11 @@ on:
 
 jobs:
   build:
-    # Swift 6 toolchain needed (Package.swift: swift-tools-version 6.0); macos-14 ships 5.10.
-    runs-on: macos-latest
+    # Swift 6 toolchain needed (Package.swift: swift-tools-version 6.0); macos-13/macos-14 ship 5.x.
+    # The Intel image is used because the arm64 macOS pools regularly fail to acquire a runner
+    # ("not acquired by Runner of type hosted"), which would make every push red for no reason.
+    # The suite is architecture-independent; the shipped arm64 bundle is built and verified locally.
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +27,7 @@ jobs:
         run: bash scripts/build-app.sh
 
       - name: Bundle contents
+        # Also asserts the icon is inside the bundle and the plist carries the release version.
         run: |
           set -euo pipefail
           test -x dist/GameMode.app/Contents/MacOS/GameMode
